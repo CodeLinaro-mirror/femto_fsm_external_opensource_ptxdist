@@ -22,7 +22,7 @@ export SHELL
 
 @BUILD_NCONF_TRUE@NCONF = nconf
 
-all: kconfig environment
+all: kconfig
 	@touch .done
 
 kconfig:
@@ -39,41 +39,6 @@ kconfig:
 		CURSES_LOC="@CURSES_LOC@" \
 		conf mconf $(NCONF)
 	@echo "done."
-
-environment:
-	@echo -n "preparing PTXdist environment ..."
-	@ln -sf @AWK@ "$(abs_srcdir)/bin/awk"
-	@ln -sf @GNU_chmod@ "$(abs_srcdir)/bin/chmod"
-	@ln -sf @GNU_chown@ "$(abs_srcdir)/bin/chown"
-	@ln -sf @GNU_mv@ "$(abs_srcdir)/bin/mv"
-	@ln -sf @GNU_cp@ "$(abs_srcdir)/bin/cp"
-	@ln -sf @GNU_rm@ "$(abs_srcdir)/bin/rm"
-	@ln -sf @GNU_ln@ "$(abs_srcdir)/bin/ln"
-	@ln -sf @GNU_rmdir@ "$(abs_srcdir)/bin/rmdir"
-	@ln -sf @GNU_md5sum@ "$(abs_srcdir)/bin/md5sum"
-	@ln -sf @GNU_mkdir@ "$(abs_srcdir)/bin/mkdir"
-	@ln -sf @GNU_mktemp@ "$(abs_srcdir)/bin/mktemp"
-	@ln -sf @GNU_install@ "$(abs_srcdir)/bin/install"
-	@ln -sf @GNU_stat@ "$(abs_srcdir)/bin/stat"
-	@ln -sf @GNU_mknod@ "$(abs_srcdir)/bin/mknod"
-	@ln -sf @GNU_tty@ "$(abs_srcdir)/bin/tty"
-	@ln -sf @GNU_tar@ "$(abs_srcdir)/bin/tar"
-	@ln -sf @GNU_find@ "$(abs_srcdir)/bin/find"
-	@ln -sf @PTXDIST_FILE@ "$(abs_srcdir)/bin/file"
-	@ln -sf @GNU_cat@ "$(abs_srcdir)/bin/cat"
-	@ln -sf @GNU_dirname@ "$(abs_srcdir)/bin/dirname"
-	@ln -sf @GNU_readlink@ "$(abs_srcdir)/bin/readlink"
-	@ln -sf @GNU_sort@ "$(abs_srcdir)/bin/sort"
-	@ln -sf @PYTHON@ "$(abs_srcdir)/bin/python"
-	@ln -sf @SED@ "$(abs_srcdir)/bin/sed"
-	@ln -sf @GNU_xargs@ "$(abs_srcdir)/bin/xargs"
-	@ln -sf @BASH@  "$(abs_srcdir)/bin/bash"
-	@ln -sf @SYSCTL@ "$(abs_srcdir)/bin/sysctl"
-	@ln -sf @MAKE@ "$(abs_srcdir)/bin/make"
-	@if [ @SPHINX@ != "sphinx-build" ]; then \
-		ln -sf @SPHINX@ "$(abs_srcdir)/bin/sphinx-build"; \
-	fi
-	@echo " done"
 
 man: man/ptxdist.1.gz
 man/ptxdist.1.gz: doc/ptxdist.man doc/ref_parameter.inc
