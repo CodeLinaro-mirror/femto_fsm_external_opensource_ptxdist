@@ -229,7 +229,7 @@ function write_maps(this_PKG, dep_type) {
 		}
 	}
 	n = split(this_PKG_DEP, this_DEP_array, " ");
-	asort(this_DEP_array, this_DEP_array);
+	asort(this_DEP_array);
 	this_PKG_dep = ""
 	this_PKG_DEP = ""
 	last = ""
