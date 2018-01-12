@@ -1434,6 +1434,8 @@ do_config()
 	local config="${1}"
 	local part="${2}"
 
+	unset PTXDIST_OUTPUT_SYNC
+
 	if [ "${part}" = "platform" ] && ptxd_get_ptxconf PTXCONF_NO_PLATFORM >/dev/null; then
 		return
 	elif [ "${part}" != "user" ]; then
